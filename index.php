@@ -1,42 +1,42 @@
 <?php
-// index.php - Initial Base Code
-$result = "Waiting for input...";
+include 'add.php';
+include 'subtract.php';
+include 'multiply.php';
+include 'divide.php';
+
+$result = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $num1 = isset($_POST['num1']) ? (float)$_POST['num1'] : 0;
-    $num2 = isset($_POST['num2']) ? (float)$_POST['num2'] : 0;
+    $n1 = $_POST['num1'];
+    $n2 = $_POST['num2'];
     $op = $_POST['operation'];
 
-    // --- LOGIC SECTION START ---
-    // Developers 1-4 will insert their code here
-
-    // --- LOGIC SECTION END ---
+    if ($op == "add") $result = add($n1, $n2);
+    if ($op == "sub") $result = subtract($n1, $n2);
+    if ($op == "mul") $result = multiply($n1, $n2);
+    if ($op == "div") $result = divide($n1, $n2);
 }
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Team 5 Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator-card">
-        <h1>Group Calculator</h1>
+    <div class="calc-card">
         <form method="post">
-            <input type="number" name="num1" step="any" placeholder="First Number" required>
+            <input type="number" name="num1" required>
             <select name="operation">
-                <option value="add">Add (+)</option>
-                <option value="subtract">Subtract (-)</option>
-                <option value="multiply">Multiply (*)</option>
-                <option value="divide">Divide (/)</option>
+                <option value="add">+</option>
+                <option value="sub">-</option>
+                <option value="mul">*</option>
+                <option value="div">/</option>
             </select>
-            <input type="number" name="num2" step="any" placeholder="Second Number" required>
+            <input type="number" name="num2" required>
             <button type="submit">Calculate</button>
         </form>
-        <div class="result-display">
-            <strong>Result:</strong> <?php echo $result; ?>
-        </div>
+        <h3>Result: <?php echo $result; ?></h3>
     </div>
 </body>
 </html>
